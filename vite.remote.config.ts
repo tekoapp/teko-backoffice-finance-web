@@ -15,7 +15,7 @@ export default defineConfig({
   plugins: [
     react(),
     federation({
-      name: 'teko_backoffice_finanzas',
+      name: 'teko_backoffice_finance',
       filename: 'remoteEntry.js',
       exposes: { './module': './src/module.tsx' },
       shared: {

@@ -1,5 +1,5 @@
 {
-  "name": "@tekoapp/teko-backoffice-finanzas-web",
+  "name": "@tekoapp/teko-backoffice-finance-web",
   "version": "0.1.0",
   "description": "TekoApp Backoffice: micro frontend de Finanzas",
   "license": "SEE LICENSE IN LICENSE",
@@ -102,6 +102,6 @@
   "prettier": "@konnectere/prettier-config",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/tekoapp/teko-backoffice-finanzas-web.git"
+    "url": "git+https://github.com/tekoapp/teko-backoffice-finance-web.git"
   }
 }

@@ -1,4 +1,4 @@
-# AGENTS.md — teko-backoffice-finanzas-web
+# AGENTS.md — teko-backoffice-finance-web
 
 Repositorio del ecosistema **TekoApp Backoffice** (plataforma de micro frontends). Este archivo es el punto de entrada
 para cualquier agente de código. Las reglas detalladas viven en `.agents/`.

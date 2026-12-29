@@ -1,3 +1,3 @@
-export { finanzasModule, default } from './module';
+export { financeModule, default } from './module';
 export { getHttpClient } from './api/client';
 export { GENERATED_PERMISSIONS, generatedNavigation, generatedRoutes } from './generated';

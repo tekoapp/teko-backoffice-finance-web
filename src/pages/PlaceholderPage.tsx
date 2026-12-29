@@ -1,10 +1,10 @@
 import { RequirePermission } from '@konnectere/auth-web';
 import { PageHeader, useT } from '@konnectere/ui';
-import { finanzasMessages } from '../i18n/messages';
+import { financeMessages } from '../i18n/messages';
 import { PAGE_PERMISSION } from '../permissions';
 
 function Content() {
-  const t = useT(finanzasMessages.ns);
+  const t = useT(financeMessages.ns);
   return <PageHeader title={t('page.title')} description={t('page.description')} />;
 }
 

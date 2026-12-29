@@ -6,35 +6,35 @@ import {
 } from '@konnectere/contracts';
 import { describe, expect, it } from 'vitest';
 import { getHttpClient } from './api/client';
-import { finanzasModule } from './module';
+import { financeModule } from './module';
 
 const context = (locale: string): ModuleContext => ({
-  http: createFetchHttpClient({ moduleId: 'finanzas' }),
+  http: createFetchHttpClient({ moduleId: 'finance' }),
   env: {},
   events: createEventBus(),
   session: { current: () => null, can: () => false, subscribe: () => () => undefined },
   i18n: { locale },
 });
 
-describe('manifest finanzasModule', () => {
+describe('manifest financeModule', () => {
   it('cumple el contrato: id, basePath y rutas relativas', () => {
-    expect(() => moduleSchema.parse(finanzasModule)).not.toThrow();
-    expect(finanzasModule).toMatchObject({ id: 'finanzas', basePath: '/finanzas' });
-    const paths = finanzasModule.routes.private.map((r) => r.path ?? '(index)');
+    expect(() => moduleSchema.parse(financeModule)).not.toThrow();
+    expect(financeModule).toMatchObject({ id: 'finance', basePath: '/finance' });
+    const paths = financeModule.routes.private.map((r) => r.path ?? '(index)');
     expect(paths.every((p) => !p.startsWith('/'))).toBe(true);
   });
 
   it('protege la entrada del menú con teko:payments-refund.manage', () => {
-    const [item] = finanzasModule.navigation;
+    const [item] = financeModule.navigation;
 
-    expect(item).toMatchObject({ path: '/finanzas', permission: 'teko:payments-refund.manage' });
-    expect(finanzasModule.permissions).toContain('teko:payments-refund.manage');
+    expect(item).toMatchObject({ path: '/finance', permission: 'teko:payments-refund.manage' });
+    expect(financeModule.permissions).toContain('teko:payments-refund.manage');
   });
 
-  it('al iniciar usa el cliente HTTP con base /api/finanzas/v1', async () => {
-    await finanzasModule.init?.(context('es'));
+  it('al iniciar usa el cliente HTTP con base /api/finance/v1', async () => {
+    await financeModule.init?.(context('es'));
 
-    expect(getHttpClient().baseUrl).toBe('/api/finanzas/v1');
+    expect(getHttpClient().baseUrl).toBe('/api/finance/v1');
   });
 
   it.each([
@@ -42,8 +42,8 @@ describe('manifest finanzasModule', () => {
     ['en', 'Finance'],
     ['pt', 'Finanzas'],
   ])('al iniciar etiqueta el menú según el idioma %s', async (locale, label) => {
-    await finanzasModule.init?.(context(locale));
+    await financeModule.init?.(context(locale));
 
-    expect(finanzasModule.navigation[0]?.label).toBe(label);
+    expect(financeModule.navigation[0]?.label).toBe(label);
   });
 });

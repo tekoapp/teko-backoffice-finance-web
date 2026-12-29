@@ -6,19 +6,19 @@ import {
   generatedRoutes,
   initGenerated,
 } from './generated';
-import { finanzasMessages } from './i18n/messages';
+import { financeMessages } from './i18n/messages';
 import { PlaceholderPage } from './pages/PlaceholderPage';
 import { PAGE_PERMISSION } from './permissions';
 
-export const BASE_PATH = '/finanzas';
+export const BASE_PATH = '/finance';
 const DEFAULT_LOCALE = 'es';
 
 /** Navegación del módulo: la entrada del grupo, con las pantallas generadas por `knx:crud` como hijas. */
 function buildNavigation(locale: string): NavItem[] {
-  const { es, ...others } = finanzasMessages.messages;
+  const { es, ...others } = financeMessages.messages;
   return [
     {
-      id: 'finanzas',
+      id: 'finance',
       label: (others[locale] ?? es)?.['nav.group'] ?? 'Finanzas',
       path: BASE_PATH,
       icon: 'briefcase',
@@ -29,9 +29,9 @@ function buildNavigation(locale: string): NavItem[] {
   ];
 }
 
-/** Manifest del MFE `finanzas` (basePath `/finanzas`, BFF `/api/finanzas/v1`). */
-export const finanzasModule: KonnectereModule = defineModule({
-  id: 'finanzas',
+/** Manifest del MFE `finance` (basePath `/finance`, BFF `/api/finance/v1`). */
+export const financeModule: KonnectereModule = defineModule({
+  id: 'finance',
   displayName: 'Finanzas',
   version: __MODULE_VERSION__,
   basePath: BASE_PATH,
@@ -42,12 +42,12 @@ export const finanzasModule: KonnectereModule = defineModule({
     setHttpClient(ctx.http);
     initGenerated(ctx);
     // El manifest se crea al importar (sin locale): al iniciar se re-etiqueta la navegación.
-    finanzasModule.navigation.splice(
+    financeModule.navigation.splice(
       0,
-      finanzasModule.navigation.length,
+      financeModule.navigation.length,
       ...buildNavigation(ctx.i18n?.locale ?? DEFAULT_LOCALE),
     );
   },
 });
 
-export default finanzasModule;
+export default financeModule;

@@ -13,4 +13,4 @@ const en: Record<keyof typeof es, string> = {
 };
 
 /** Catálogo del módulo: el namespace es su `id`, así el shell re-traduce el menú al cambiar de idioma. */
-export const finanzasMessages = defineMessages('finanzas', { es, en });
+export const financeMessages = defineMessages('finance', { es, en });
