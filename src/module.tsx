@@ -7,8 +7,9 @@ import {
   initGenerated,
 } from './generated';
 import { financeMessages } from './i18n/messages';
-import { PlaceholderPage } from './pages/PlaceholderPage';
-import { PAGE_PERMISSION } from './permissions';
+import { PAGE_PERMISSION, PAYMENTS_AUDIT_PERMISSION } from './permissions';
+import { RefundRequestDetailPage } from './refunds/RefundRequestDetailPage';
+import { RefundRequestsPage } from './refunds/RefundRequestsPage';
 
 export const BASE_PATH = '/finance';
 const DEFAULT_LOCALE = 'es';
@@ -35,9 +36,15 @@ export const financeModule: KonnectereModule = defineModule({
   displayName: 'Finanzas',
   version: __MODULE_VERSION__,
   basePath: BASE_PATH,
-  permissions: [PAGE_PERMISSION, ...GENERATED_PERMISSIONS],
+  permissions: [PAGE_PERMISSION, PAYMENTS_AUDIT_PERMISSION, ...GENERATED_PERMISSIONS],
   navigation: buildNavigation(DEFAULT_LOCALE),
-  routes: { private: [{ index: true, element: <PlaceholderPage /> }, ...generatedRoutes] },
+  routes: {
+    private: [
+      { index: true, element: <RefundRequestsPage /> },
+      { path: ':referenceId', element: <RefundRequestDetailPage /> },
+      ...generatedRoutes,
+    ],
+  },
   init(ctx) {
     setHttpClient(ctx.http);
     initGenerated(ctx);

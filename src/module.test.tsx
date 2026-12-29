@@ -31,6 +31,12 @@ describe('manifest financeModule', () => {
     expect(financeModule.permissions).toContain('teko:payments-refund.manage');
   });
 
+  it('expone la lista y el detalle', () => {
+    const paths = financeModule.routes.private.map((route) => route.path ?? '(index)');
+
+    expect(paths).toEqual(['(index)', ':referenceId']);
+  });
+
   it('al iniciar usa el cliente HTTP con base /api/finance/v1', async () => {
     await financeModule.init?.(context('es'));
 
