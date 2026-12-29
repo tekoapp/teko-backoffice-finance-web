@@ -2,13 +2,15 @@
 
 Micro frontend del grupo **Finanzas** del backoffice de TekoApp (basePath `/finance`, permiso de entrada `teko:payments-refund.manage`).
 Se publica como `@tekoapp/teko-backoffice-finance-web` en GitHub Packages (debe quedar privado, ver "Publicación") y lo compone `teko-backoffice-shell`.
-Hoy tiene una pantalla provisoria; las pantallas del grupo se suman en `src/`.
+Sus pantallas son **Solicitudes de reembolso** (`/finance`): lista y detalle con aprobación o rechazo. Ver
+[docs/refund-requests.md](docs/refund-requests.md).
 
 ## Piezas
 
 - `src/module.tsx`: manifest (navegación, rutas, permisos).
 - `src/api/client.ts`: cliente HTTP con base `/api/finance/v1` (core-bff).
 - `src/i18n/messages.ts`: textos es/en (namespace `finance`).
+- `src/refunds/`: lista, detalle, decisiones, consultas y tipos del contrato.
 - `src/generated/`: salida de `pnpm knx:crud` (marcador vacío hasta usarlo).
 
 ## Correr en local
@@ -20,6 +22,12 @@ pnpm install --frozen-lockfile
 pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm build
 pnpm dev   # remote de Module Federation en http://localhost:5175
 ```
+
+## Pruebas e2e
+
+`pnpm e2e` compila el harness (`e2e/harness`, un host mínimo que monta el módulo), lo sirve en el puerto 5311
+(`E2E_PORT` lo cambia) y corre Playwright con sesión y API simuladas. La primera vez: `pnpm exec playwright install chromium`.
+No corre en CI.
 
 Para verlo dentro del shell antes de publicarlo: `pnpm build && pnpm pack` y, en el shell, apuntar temporalmente la
 dependencia `@tekoapp/finance-web` al `.tgz` (sin commitear).
