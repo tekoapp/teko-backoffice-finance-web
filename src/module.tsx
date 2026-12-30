@@ -22,7 +22,7 @@ function buildNavigation(locale: string): NavItem[] {
       id: 'finance',
       label: (others[locale] ?? es)?.['nav.group'] ?? 'Finanzas',
       path: BASE_PATH,
-      icon: 'briefcase',
+      icon: 'credit-card',
       order: 200,
       permission: PAGE_PERMISSION,
       children: generatedNavigation(locale),
