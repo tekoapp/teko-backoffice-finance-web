@@ -7,6 +7,7 @@ import {
   initGenerated,
 } from './generated';
 import { financeMessages } from './i18n/messages';
+import type { PaletteContribution } from './palette';
 import { PAGE_PERMISSION, PAYMENTS_AUDIT_PERMISSION } from './permissions';
 import { RefundRequestDetailPage } from './refunds/RefundRequestDetailPage';
 import { RefundRequestsPage } from './refunds/RefundRequestsPage';
@@ -31,7 +32,13 @@ function buildNavigation(locale: string): NavItem[] {
 }
 
 /** Manifest del MFE `finance` (basePath `/finance`, BFF `/api/finance/v1`). */
-export const financeModule: KonnectereModule = defineModule({
+const palette: PaletteContribution = {
+  keywords: {
+    finance: ['reembolsos', 'devoluciones', 'solicitudes', 'pagos', 'refunds', 'payments'],
+  },
+};
+
+const manifest: KonnectereModule = defineModule({
   id: 'finance',
   displayName: 'Finanzas',
   version: __MODULE_VERSION__,
@@ -49,12 +56,20 @@ export const financeModule: KonnectereModule = defineModule({
     setHttpClient(ctx.http);
     initGenerated(ctx);
     // El manifest se crea al importar (sin locale): al iniciar se re-etiqueta la navegación.
-    financeModule.navigation.splice(
+    manifest.navigation.splice(
       0,
-      financeModule.navigation.length,
+      manifest.navigation.length,
       ...buildNavigation(ctx.i18n?.locale ?? DEFAULT_LOCALE),
     );
   },
 });
+
+/** El manifest con su aporte al buscador global. */
+export const financeModule: KonnectereModule & { palette: PaletteContribution } = Object.assign(
+  manifest,
+  {
+    palette,
+  },
+);
 
 export default financeModule;
