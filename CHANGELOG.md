@@ -1,3 +1,9 @@
+## [0.2.0-beta.4](https://github.com/tekoapp/teko-backoffice-finance-web/compare/v0.2.0-beta.3...v0.2.0-beta.4) (2026-12-31)
+
+### Features
+
+* sinónimos de reembolsos para el buscador global ([#8](https://github.com/tekoapp/teko-backoffice-finance-web/issues/8)) ([a6ee433](https://github.com/tekoapp/teko-backoffice-finance-web/commit/a6ee4338e05862a798050cbdea8bffe25152c212))
+
 ## [0.2.0-beta.3](https://github.com/tekoapp/teko-backoffice-finance-web/compare/v0.2.0-beta.2...v0.2.0-beta.3) (2026-12-31)
 
 ### Bug Fixes
