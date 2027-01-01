@@ -1,3 +1,9 @@
+## [0.2.0-beta.5](https://github.com/tekoapp/teko-backoffice-finance-web/compare/v0.2.0-beta.4...v0.2.0-beta.5) (2027-01-01)
+
+### Bug Fixes
+
+* **deps:** actualizar minimatch a una versión sin la alerta de Dependabot ([#9](https://github.com/tekoapp/teko-backoffice-finance-web/issues/9)) ([97b5da7](https://github.com/tekoapp/teko-backoffice-finance-web/commit/97b5da7910dae1df2a90cab72e3508fbc279b411))
+
 ## [0.2.0-beta.4](https://github.com/tekoapp/teko-backoffice-finance-web/compare/v0.2.0-beta.3...v0.2.0-beta.4) (2026-12-31)
 
 ### Features
